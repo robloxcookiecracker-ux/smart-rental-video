@@ -13,5 +13,5 @@ function seek(t){tb.setAttribute('seed',1+Math.floor(t*7)%5);sn(c.getContext('2d
 rev(r1,P(t,11,.7));const b=P(t,12.0,.22);r2.style.opacity=b?1:0;r2.style.transform='scale('+mix(2.6,1,eo(b))+') rotate(-4deg)';r2.style.transformOrigin='20% 50%';rev(r3,P(t,8.5,1.1));
 p.style.transform='rotate(-1.4deg) translate('+(t>12.15&&t<12.5?(R(Math.floor(t*30))-.5)*20:0)+'px,'+(t<4.4?0:0)+'px)';
 const e=eo(P(t,13.4,.6));end.style.transform='translateY('+(1-e)*1920+'px)';if(e)sn(c2.getContext('2d'),t)}
-const s0=seek;window.seek=t=>{s0(t);lg.style.opacity=P(t,8.4,.3);const k=mix(1.42,1,eo(P(t,.1,1.6)));p.style.transform+=' scale('+k+')';p.style.transformOrigin='4% 6%';if(t>9.6&&t<11.1)r3.style.transform='scale('+(1+.03*Math.sin(t*14))+')';else r3.style.transform=''};
+const s0=seek;window.seek=t=>{s0(t);lg.style.opacity=P(t,8.4,.3);const k=mix(1.07,1,eo(P(t,.1,1.6)));p.style.transform+=' scale('+k+')';p.style.transformOrigin='4% 6%';if(t>9.6&&t<11.1)r3.style.transform='scale('+(1+.03*Math.sin(t*14))+')';else r3.style.transform=''};
 const WW=[[0, 0], [0.03, 0.03], [2.11, 1.85], [4.12, 3.55], [5.94, 5.06], [7.33, 6.16], [8.97, 7.52], [10.15, 8.45], [12.75, 11.0], [15.8, 14]],zz0=window.seek;window.seek=t=>{let i=1;while(i<WW.length-1&&t>WW[i][0])i++;const[a,b]=WW[i-1],[c,d]=WW[i];zz0(b+(t-a)*(d-b)/(c-a))};</script>
