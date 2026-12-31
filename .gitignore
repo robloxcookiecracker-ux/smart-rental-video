@@ -1,0 +1,5 @@
+src/s-*.jpg
+src/sh-*.jpg
+src/*.wav
+src/*.v.mp4
+__pycache__/

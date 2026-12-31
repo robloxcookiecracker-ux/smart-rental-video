@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><script src=base.js></script><script src=icons.js></script><script src=people.js></script><script src=v4.js></script>
+<style>body{background:#DDEBC8;color:#1F2A1C}#h{left:60px;top:392px;width:960px;font-size:92px;line-height:1.02}</style>
+<body><svg id=v class=a width=1080 height=1920></svg><div id=h class=a></div><script src=kit.js></script>
+<script>KIT({q:['სად დადგა: 1, 2 თუ 3? ⚡','background:#1F2A1C;color:#DDEBC8'],bar:['background:#1F2A1C;color:#FFC400','<b style="color:#fff">გენერატორი დღიურად. მოგიტანთ</b>']});
+const HT=['სად დადგა?','1. ოთახში?','2. კართან?','3. გარეთ, შორს?','სუნი არ აქვს!','მხოლოდ მესამე!'];
+const SP=[[230,800],[640,880],[880,1190]];
+const gen=(x,y,z,t,on)=>'<g transform="translate('+(x-60*z+(on?shake(t,6):0))+' '+(y-45*z+(on?shake(t,6,5):0))+') scale('+z+')" style="color:#1F2A1C">'+IC.gen+'</g>';
+const tree=(x,y,r,t)=>'<g transform="translate('+x+' '+y+') rotate('+Math.sin(t+x)*4+')">'+Array.from({length:7},(_,i)=>'<circle cx="'+Math.cos(i*.9)*r*.55+'" cy="'+Math.sin(i*.9)*r*.55+'" r="'+r*.55+'" fill="'+(i%2?'#6FA052':'#82B262')+'"/>').join('')+'<circle r="'+r*.25+'" fill="#5b8a42"/></g>';
+const pin=(p,n,z,c)=>'<g transform="translate('+p[0]+' '+(p[1]-70)+') scale('+z+')"><path d="M0 20l-34 -52a52 52 0 1 1 68 0z" fill="'+c+'" stroke="#1F2A1C" stroke-width="6"/><text y="-52" font-size="72" text-anchor="middle" fill="#fff" font-family="N" font-weight="900">'+n+'</text></g>';
+function smoke(x,y,t,n,dx,dy,sp,o){let s='';for(let i=0;i<n;i++){const q=(t*.55+i/n)%1;s+='<circle cx="'+(x+dx*q+(R(i)-.5)*sp*q)+'" cy="'+(y+dy*q+(R(i+30)-.5)*sp*q)+'" r="'+(16+q*62)+'" fill="#6B6F75" opacity="'+o*(1-q)*.7+'"/>'}return s}
+function seek(t){const k=sc(t),u=t-V[k];POP(h,HT[k],t,V[k]);
+let s='<rect width="1080" height="1920" fill="#CFE3B4"/>';for(let i=0;i<90;i++)s+='<path d="M'+R(i)*1080+' '+(560+R(i+20)*1300)+'l6 -16l6 16" stroke="#A9C888" stroke-width="5" fill="none"/>';s+=tree(960,650,80,t)+tree(830,600,56,t)+tree(110,1200,80,t)+tree(1010,960,60,t)+tree(330,1230,56,t);
+s+='<path d="M560 880Q720 900 760 1010T560 1340V1920H700V1340Q900 1100 860 960T560 840z" fill="#EADFC0"/>';
+// სახლის გეგმა
+s+='<rect x="60" y="590" width="470" height="470" fill="#FBF7EA"/><path d="M60 740H250M330 740H530" stroke="#1F2A1C" stroke-width="12"/>';for(let i=0;i<11;i++)s+='<path d="M60 '+(760+i*28)+'H530" stroke="#EDE4CB" stroke-width="4"/>';
+s+='<rect x="90" y="620" width="120" height="86" rx="10" fill="#B9D3E6" stroke="#1F2A1C" stroke-width="5"/><rect x="98" y="630" width="34" height="66" rx="8" fill="#fff"/><rect x="380" y="620" width="120" height="70" rx="8" fill="#E7C79B" stroke="#1F2A1C" stroke-width="5"/><rect x="330" y="960" width="150" height="70" rx="20" fill="#E39B7B" stroke="#1F2A1C" stroke-width="5"/>';
+const gas=k==4?C(u/2.4):k==5?1-P(u,0,.5):0;
+// ხალხი ზემოდან
+const alarm=k==4&&u>.9;for(const p of[[420,900],[300,660]]){const x=p[0]+(k<4?Math.sin(t*2+p[0])*14:0),y=p[1];s+='<ellipse cx="'+x+'" cy="'+y+'" rx="44" ry="26" fill="#F2701D"/><circle cx="'+x+'" cy="'+y+'" r="24" fill="#FFC400" stroke="#1F2A1C" stroke-width="5"/>';if(alarm)s+='<text x="'+(x+36)+'" y="'+(y-26-Math.abs(Math.sin(t*8))*14)+'" font-size="80" fill="#D81E2C" font-family="N" font-weight="900">!</text>'}
+if(gas){s+='<g opacity="'+gas+'"><rect x="66" y="596" width="458" height="458" fill="#6B6F75" opacity=".6"/>';for(let i=0;i<26;i++){const a=t*.8+i;s+='<circle cx="'+(120+R(i)*350+Math.sin(a)*26)+'" cy="'+(650+R(i+9)*350+Math.cos(a)*26)+'" r="'+(40+R(i+4)*36)+'" fill="#5b5f66" opacity=".4"/>'}s+='</g>'}
+s+='<path d="M530 940V1060H60V590H530V820" stroke="#1F2A1C" stroke-width="18" fill="none"/><path d="M530 820A120 120 0 0 1 650 940" stroke="#1F2A1C" stroke-width="4" fill="none" stroke-dasharray="10 10"/><path d="M530 820L632 760" stroke="#8A5A34" stroke-width="14"/>';
+const show=[k==0||k==1||k>=4,k==0||k==2||k>=4,k==0||k>=3],foc=i=>k==i+1;
+if(k==5){const L=eo(P(u,.5,.9));s+='<path d="M800 1180C700 1120 640 1000 540 1000" stroke="#D9480F" stroke-width="12" fill="none" stroke-dasharray="620" stroke-dashoffset="'+620*(1-L)+'"/>'+smoke(950,1190,t,7,160,60,60,.7);if(L>=1)s+='<circle cx="295" cy="900" r="'+(120+Math.sin(t*8)*8)+'" fill="#FFD84D" opacity=".55"/>'}
+if(k==4){s+=smoke(230,800,t,12,130,-40,330,1)+smoke(640,880,t,10,-260,-10,150,1)+smoke(950,1190,t,6,160,60,60,.7)}
+SP.forEach((p,i)=>{if(!show[i])return;const pop=foc(i)?back(P(u,.05,.3)):1,z=(foc(i)?1.9:k==5&&i==2?mix(1.35,1.9,back(P(u,.2,.3))):1.35)*pop;if(foc(i))s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(110+(t*120%70))+'" fill="none" stroke="#D9480F" stroke-width="8" opacity="'+(1-(t*120%70)/70)+'"/>';s+=gen(p[0],p[1],z,t,1);const w=k==0?back(P(t,-.3+i*.25,.3))*(1+.08*Math.sin(t*8+i*2)):foc(i)?1.15:.9;if(k<5)s+=pin([p[0],p[1]-(foc(i)?45:10)],i+1,w,'#D9480F');else{const e=back(P(u,(i==2?.25:.05),.3));s+='<g transform="translate('+(p[0]+(i==2?-20:0))+' '+(p[1]-(i==2?165:0))+') scale('+e+')">'+(i<2?'<path d="M-60 -60L60 60M60 -60L-60 60" stroke="#D81E2C" stroke-width="34" stroke-linecap="round"/>':'<circle r="74" fill="#2BA84A" stroke="#1F2A1C" stroke-width="6"/><path d="M-34 0l24 28l46 -54" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')+'</g>'}});
+v.innerHTML=fx(s);BAR(t)}</script>

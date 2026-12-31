@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><script src=base.js></script><script src=icons.js></script><script src=people.js></script><script src=v4.js></script>
+<style>body{background:#0E2A5C;color:#fff}#h{left:60px;top:392px;width:960px;font-size:104px;line-height:1.0;z-index:5}.tag{top:560px;font-size:58px;line-height:1;padding:10px 26px 18px;z-index:5;color:#111}#tm{left:780px;top:300px;font-size:62px;line-height:1;background:#111;color:#4CFF8A;padding:10px 22px 16px;font-variant-numeric:tabular-nums;width:200px;text-align:center}</style>
+<body><svg id=v class=a width=1080 height=1920></svg><div id=h class=a></div><div id=t1 class="a tag" style="left:60px;background:#6FD3FF">გია</div><div id=t2 class="a tag" style="left:580px;background:#FFC400">მინი ამწე</div><div id=tm class=a></div><script src=kit.js></script>
+<script>KIT({q:['ვინ აიტანს პირველი? 🏁','background:#fff;color:#0E2A5C'],bar:['background:#FFC400;color:#111','<b>მინი ამწე დღიურად. მოგიტანთ</b>'],nologo:0});
+const HT=['ცემენტი ზემოთ!','გია თუ მინი ამწე?','სტარტი!','გია ისვენებს','გია ისევ ისვენებს','მინი ამწემ მოიგო!'];
+const bag=(x,y,z=1,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+z+')"><path d="M-52 -34q52 -16 104 0q12 34 0 68q-52 16 -104 0q-12 -34 0 -68z" fill="#E9DEC6" stroke="#8d7d5c" stroke-width="5"/><text x="0" y="12" font-size="30" text-anchor="middle" fill="#5a4c30" font-family="N" font-weight="900">ცემენტი</text></g>';
+const T0=V[2]+.1,T1=V[5]+.35;
+// კიბის გზა მარცხნივ
+const PT=[[90,1262],[430,1100],[100,960],[430,820]],pos=p=>{const i=Math.min(2,Math.floor(p*3)),f=p*3-i;return[mix(PT[i][0],PT[i+1][0],f),mix(PT[i][1],PT[i+1][1],f),i%2]};
+function seek(t){const k=sc(t),u=t-V[k];POP(h,HT[k],t,V[k]);tm.textContent=(Math.max(0,Math.min(t,T1)-T0)).toFixed(1);
+const cr=C((t-T0)/(T1-T0)),gp=t<T0?0:t<V[3]?.3*(t-T0)/(V[3]-T0):t<V[4]?.3+.04*P(t,V[3]+.9,.3):.34;
+let s='<rect width="540" height="1920" fill="#1C5FB8"/><rect x="540" width="540" height="1920" fill="#E2571E"/>';for(let i=0;i<12;i++){s+='<path d="M'+(i*110-200+(t*60)%110)+' 0l-260 1920h40l260 -1920z" fill="#fff" opacity=".05"/>'}
+s+='<rect x="0" y="1290" width="1080" height="640" fill="#2B2F36"/><rect x="0" y="1290" width="1080" height="14" fill="#fff"/>';
+// ზედა ბაქანი
+s+='<rect x="440" y="820" width="100" height="22" fill="#111"/><rect x="540" y="820" width="110" height="22" fill="#111"/><path d="M455 842V1290M625 842V1290" stroke="#111" stroke-width="14"/>';
+PT.slice(0,3).forEach((p,i)=>{const n=PT[i+1];s+='<path d="M'+p[0]+' '+(p[1]+28)+'L'+n[0]+' '+(n[1]+28)+'" stroke="#0B1A38" stroke-width="22" stroke-linecap="round"/>';for(let j=1;j<9;j++){const f=j/9;s+='<rect x="'+(mix(p[0],n[0],f)-20)+'" y="'+(mix(p[1],n[1],f)+10)+'" width="40" height="12" fill="#6FD3FF"/>'}});
+const [gx,gy,dir]=pos(gp),run=k==2&&u>.1,rest=k>=3;const hop=k<2?-Math.abs(Math.sin(t*7))*26:run?-Math.abs(Math.sin(t*14))*22:0;
+const z=.92;s+='<g transform="translate('+(gx+(dir?100*z:-100*z)*(1))+' '+(gy+22-346*z+hop)+') scale('+(dir?-z:z)+' '+z+')">'+(rest?WORK('#FFC400',k==5?'M84 98q16 -14 32 0':'M88 96h24'):WORK('#FFC400','M80 90q20 18 40 0'))+'</g>';
+s+=rest?bag(gx+(dir?-130:130)+20,gy-10,.9,8):bag(gx+4,gy-318+hop,.95,Math.sin(t*7)*5);
+if(rest)for(let i=0;i<3;i++){const q=(t*.6+i/3)%1;s+='<text x="'+(gx+70+q*70)+'" y="'+(gy-300-q*120)+'" font-size="'+(50+q*50)+'" fill="#fff" opacity="'+(1-q)+'" font-family="N" font-weight="900">'+(k==5?'?':'ხრრ')+'</text>'}
+// ამწე
+const by=mix(1240,905,eo(cr)*.35+cr*.65),sw=Math.sin(t*3)*5*(cr<1);
+s+='<rect x="590" y="700" width="24" height="120" fill="#FFC400" stroke="#111" stroke-width="5"/><path d="M560 712L850 640l8 30L570 742z" fill="#FFC400" stroke="#111" stroke-width="6"/><rect x="548" y="744" width="96" height="60" rx="8" fill="#111"/><circle cx="596" cy="774" r="20" fill="#FFC400"/><path d="M596 774l'+Math.cos(t*(cr>0&&cr<1?12:0))*18+' '+Math.sin(t*(cr>0&&cr<1?12:0))*18+'" stroke="#111" stroke-width="7"/>';
+const ox=cr>=1?-150*eo(P(t,T1,.5)):0;s+='<path d="M'+(840)+' 655L'+(840+sw+ox)+' '+(by-45)+'" stroke="#111" stroke-width="7"/>'+bag(840+sw+ox,by,1.15,sw);
+if(cr>0&&cr<1)for(let i=0;i<4;i++)s+='<path d="M'+(760+i*52)+' '+(by+80+((t*300+i*30)%60))+'v60" stroke="#fff" stroke-width="8" opacity=".6" stroke-linecap="round"/>';
+if(k==0){for(const X of[270,800])s+='<text x="'+X+'" y="'+(1120+Math.sin(t*8+X)*14)+'" font-size="0"></text>'}
+if(k==2&&u<.9){const e=back(P(u,0,.2));for(let i=0;i<24;i++)s+=((i+(i/8|0))%2?'':'<rect x="'+(540-160*e+(i%8)*40*e)+'" y="'+(980+(i/8|0)*40*e)+'" width="'+40*e+'" height="'+40*e+'" fill="#111"/>');s='<g>'+s+'</g>'}
+if(t>T1){const w=t-T1;s+='<rect x="540" width="540" height="1920" fill="#fff" opacity="'+.6*(1-C(w/.3))+'"/>';for(let i=0;i<46;i++){const q=(R(i)+w*.55)%1;s+='<rect transform="translate('+(545+R(i+3)*530)+' '+(400+q*950)+') rotate('+(t*260+i*50)+')" width="20" height="28" fill="'+['#fff','#FFC400','#111','#6FD3FF'][i%4]+'"/>'}}
+s+='<rect x="534" y="0" width="12" height="1920" fill="#fff"/>';v.innerHTML=fx(s);BAR(t)}</script>
