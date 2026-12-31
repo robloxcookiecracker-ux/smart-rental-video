@@ -14,3 +14,21 @@ pisa | lGHswQxPcomdha2wKbwV | DIY2OQIXTmH9NpVTJQHd
 event | uhuR4RZFY84WmpjsgbsE | 9mGUSVdryzad39UbMkAY
 letter | vyJ3mTx6vxfNmb6qL0wf | tlDmvdqjnsOSfqJ8Xt3U
 trio | Sepl5m6acNMvkQe6jaYo | 3iNmk156KRg3xcEeax7a
+
+## 2027-01-01..04 პარტია (ტოტი partia-2027-01-01, მფლობელის თანხმობას ელოდება)
+- v4.py: ხმის ნაწილები -> v4.js, segs4.json (სცენები ხმის დროზეა აწყობილი). kit.js: კითხვა ზემოთ და ნომრების ზოლი. snd4.py: მუსიკა და საბოლოო ფაილი. safe.py: უსაფრთხო ადგილის შემოწმება.
+- ახალი ვიდეო: v4.py-ში დაამატე, HTML-ში ჩასვი base.js, v4.js, kit.js და KIT({...}); snd4.py-ში G.
+სახელი | ფაილი | sandbox კვანძი | session
+game4 | jan-game.mp4 | FOnsht4m7Rc7nup96snQ | sfHyf0Qc8hSrtuQc3PLF
+weather4 | jan-weather.mp4 | FfeoJUE5gdozMiiOoOVm | NQtrNOWoKVSjWmuF4Oga
+silent4 | jan-silent.mp4 | yySHSfNe0pcB3sevPC7v | 5q1C52pXLFK5Vd3azquO
+rebar | jan-rebar.mp4 | 6MP4XWBmgCCJtleZpdZB | carjC1ESxN0Lx4e5Xtgl
+race | jan-race.mp4 | HV2OpxR8vEpHkriTGe6U | wV9ET7Y7tqMsVnk45aES
+wild | jan-wild.mp4 | ysavRqVYotV7YjtvwHNz | UKqyADtGGTCSZjhrkHMX
+vibro | jan-vibro.mp4 | 9QdTyrsW4JeeCWyBvq1Z | 2YgnSnMViVCu1WzVnAzZ
+saw | jan-saw.mp4 | jlgGUXBibuI9jotuU6FJ | JoWluuIbxSU4FfJK0mf8
+path | jan-path.mp4 | 3l1iIzdDQVCB7bFio5FB | MWAcJU5Pp1K1zsJEbylI
+tarot | jan-tarot.mp4 | fk4EmumEHsVbrLJt16q9 | 6beZyH688656KCQHyl5y
+search | jan-search.mp4 | C44unXDPFfkaddacsm9G | TL3z2XZyzCdr2XIRot4j
+plan | jan-plan.mp4 | 8Dby03IrppGs5OtsQVlo | PjPeMbO43bJFTYq8m9QM
+chat4 | jan-chat.mp4 | AZJDvsQYf6mk7XtuUs49 | gpZCzDdId81MMDXTPMyE
