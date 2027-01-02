@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><script src=base.js></script><script src=icons.js></script><script src=people.js></script><script src=v4.js></script>
+<style>body{background:#0E2A5C;color:#fff}#h{white-space:nowrap;left:60px;top:396px;width:970px;font-size:104px;line-height:1;z-index:5}.tag{top:520px;font-size:54px;line-height:1;padding:8px 22px 15px;z-index:5;color:#111}.n{top:596px;font-size:150px;line-height:1;z-index:5;font-variant-numeric:tabular-nums;text-shadow:0 6px 0 #0005}.n i{font:900 70px N;font-stretch:75%;opacity:.75}#ep{left:800px;top:304px;font-size:44px;line-height:1;background:#111;color:#FFC400;padding:12px 20px 17px;z-index:30;white-space:nowrap}</style>
+<body><svg id=v class=a width=1080 height=1920></svg><div id=ep class=a>სერია 2</div><div id=h class=a></div><div class="a tag" style="left:60px;background:#6FD3FF">გია</div><div class="a tag" style="left:580px;background:#FFC400">მიწის ბურღი</div><div id=n1 class="a n" style="left:60px"></div><div id=n2 class="a n" style="left:580px"></div><script src=kit.js></script>
+<script>KIT({q:['ვინ მოიგებს? დაწერე 1 ან 2','background:#fff;color:#0E2A5C'],bar:['background:#FFC400;color:#111','<b>მიწის ბურღი დღიურად. მოგიტანთ</b>']});
+const HT=['გია თუ მანქანა?','5 ორმო. ვინ პირველი?','დაიწყეს!','გია ჯერ პირველზეა','გია სად წავიდა?!','გიამაც იქირავა!'];
+const GY=1096,X=i=>72+i*99,DP=190,T0=V[2]+.15,T4=V[5]-.15,W0=V[5]+.3,DS=.16;
+const hole=(x,d)=>d<=0?'':'<rect x="'+(x-31)+'" y="'+(GY-2)+'" width="62" height="'+(DP*d+2)+'" rx="10" fill="#1d1108"/><path d="M'+(x-31)+' '+GY+'v'+DP*d*.9+'" stroke="#8a5a2c" stroke-width="6"/>'+(d>=1?'<path d="M'+(x-50)+' '+GY+'q-4 -22 20 -24M'+(x+50)+' '+GY+'q4 -22 -20 -24" fill="none" stroke="#5b3d1c" stroke-width="15" stroke-linecap="round"/>':'');
+const aug=(x,d,t,on,z=2.5)=>'<g transform="translate('+(x-60*z+(on?shake(t,7):0))+' '+(GY-84*z+DP*d*.92)+') scale('+z+')" style="color:#15171a">'+IC.auger+'</g>';
+const dirt=(x,t,n=12,a=1)=>{let s='';for(let i=0;i<n;i++){const q=(t*2.1+R(i))%1,d=R(i+4)>.5?1:-1;s+='<circle cx="'+(x+d*q*(40+R(i+8)*95))+'" cy="'+(GY-8-Math.sin(q*3.1)*(50+R(i+2)*120)*a)+'" r="'+(5+R(i+6)*8)+'" fill="#5b3d1c"/>'}return s};
+function seek(t){const k=sc(t),u=t-V[k],last=t>D-1.45;POP(h,last?'შემდეგი მეტოქე?':HT[k],t,last?D-1.45:V[k]);h.style.fontSize=(last?'100px':[104,86,104,98,104,104][k]+'px');
+// ბურღი: 4 ორმო V[4]-მდე; გია: 0.4
+const mp=C((t-T0)/(T4-T0))*4,gw=t>=W0,g5=C((t-W0)/(DS*5))*5,gd=t<T0?0:Math.min(.42,.42*P(t,T0,V[4]-T0-.3));
+const gs=gw?Math.min(5,Math.floor(g5+.001)):0,ms=Math.floor(mp+.001);
+const bump=(x,ph)=>'scale('+(1+.25*Math.max(0,1-ph*4))+')';n1.innerHTML=gs+'<i>/5</i>';n2.innerHTML=ms+'<i>/5</i>';n1.style.transformOrigin=n2.style.transformOrigin='0 100%';n1.style.transform=gw&&g5<5?bump(0,g5%1):'none';n2.style.transform=mp>=1&&mp<4?bump(0,mp%1):'none';n1.style.color=gs==5?'#7CFF9B':'#fff';
+let s='<rect width="540" height="1920" fill="#1C5FB8"/><rect x="540" width="540" height="1920" fill="#E2571E"/>';for(let i=0;i<12;i++)s+='<path d="M'+(i*110-200+(t*60)%110)+' 0l-260 1920h40l260 -1920z" fill="#fff" opacity=".05"/>';
+// ტრიბუნა
+for(let r=0;r<2;r++)for(let i=0;i<19;i++){const j=Math.abs(Math.sin(t*(k==2||k==5?9:5)+i*1.7+r))*(k==2||k==5?26:9);s+='<circle cx="'+(i*60-10+r*30)+'" cy="'+(950+r*48-j)+'" r="27" fill="'+['#0c2347','#14315f','#0a1d3d'][(i+r)%3]+'" opacity=".55"/>'}
+s+='<rect y="1012" width="1080" height="84" fill="#0006"/>';
+s+='<rect y="'+GY+'" width="1080" height="1000" fill="#7b5230"/><rect y="'+GY+'" width="1080" height="24" fill="#4f9a3c"/>';for(let i=0;i<46;i++)s+='<ellipse cx="'+R(i)*1080+'" cy="'+(GY+60+R(i+50)*820)+'" rx="'+(7+R(i+9)*16)+'" ry="'+(5+R(i+7)*9)+'" fill="'+(i%2?'#5f3d20':'#96693f')+'"/>';
+// ნიშნულები
+for(let z=0;z<2;z++)for(let i=0;i<5;i++)s+='<circle cx="'+(z*540+X(i))+'" cy="'+(GY+14)+'" r="9" fill="#fff" opacity=".8"/>';
+// გიას მხარე
+if(gw){for(let i=0;i<5;i++)s+=hole(X(i),i==0?Math.max(gd,C(g5-i)):C(g5-i));}else s+=hole(X(0),gd);
+const fin=g5>=5,gi=Math.min(4,Math.floor(g5));
+if(k<4||(k==4&&u<.28)){const go=k==4?P(u,.02,.26):0,dig=k==2||k==3?Math.sin(t*(k==2?15:7)):Math.sin(t*6)*.4,hop=k<2?-Math.abs(Math.sin(t*7))*20:0;
+s+='<g transform="translate('+(70-go*460)+' '+(GY-346*1.02+8+hop)+') scale(1.02) rotate('+dig*5+' 100 300)">'+WORK('#FFC400',k==3?'M84 98q16 -14 32 0':'M80 90q20 18 40 0').replace('class="arm1"','transform="rotate('+(-35+dig*16)+' 40 140)"').replace('class="arm2"','transform="rotate('+(-15+dig*16)+' 160 140)"')+'<g transform="rotate('+(-8+dig*12)+' 30 200)"><rect x="6" y="150" width="14" height="170" fill="#6b4420"/><path d="M-16 306h58l-6 60l-23 20l-23 -20z" fill="#b6bec6"/></g></g>';
+if(k==2)s+=dirt(X(0)+10,t,8,.7);if(k==3)for(let i=0;i<4;i++){const q=(t*1.1+i/4)%1;s+='<path transform="translate('+(190+i*26)+' '+(GY-345-q*60)+')" d="M0 -18q14 22 0 29q-14 -7 0 -29" fill="#9fe0ff" opacity="'+(1-q)+'"/>'}}
+if(k==4){s+='<g transform="rotate(64 250 '+(GY-20)+')"><rect x="240" y="'+(GY-190)+'" width="14" height="170" fill="#6b4420"/><path d="M218 '+(GY-30)+'h58l-6 60l-23 20l-23 -20z" fill="#b6bec6"/></g>';const f=P(u,.3,.3);s+='<text x="265" y="'+(GY-150+Math.sin(t*6)*10)+'" font-size="'+230*back(f)+'" text-anchor="middle" fill="#fff" font-family="N" font-weight="900">?</text>'}
+if(k==5){const inn=back(P(u,0,.28)),ax=fin?X(4):X(gi)+0,d=fin?0:C(g5-gi)*(gw?1:0),gx=mix(-330,fin?110:Math.max(-20,Math.min(ax-225,225)),inn),j=fin?-Math.abs(Math.sin(t*9))*46:shake(t,5);
+s+=aug(fin?X(4)-20:mix(-160,ax,inn),d,t,gw&&!fin);
+s+='<g transform="translate('+gx+' '+(GY-346*1.02+8+j)+') scale(1.02)">'+WORK('#FFC400','M78 86q22 28 44 0').replace('class="arm1"','transform="rotate('+(fin?155:-60)+' 40 140)"').replace('class="arm2"','transform="rotate('+(fin?-155:-72)+' 160 140)"')+'<path d="M62 62h34v12q-17 16 -34 0zM104 62h34v12q-17 16 -34 0zM94 64h12" fill="#111" stroke="#111" stroke-width="5"/></g>';
+if(gw&&!fin)s+=dirt(X(gi),t*1.6,26,1.5)}
+// ბურღის მხარე
+for(let i=0;i<4;i++)s+='<g transform="translate(540 0)">'+hole(X(i),C(mp-i))+'</g>';
+{const on=mp>0&&mp<4,i=mp>=4?4:Math.floor(mp),f=mp>=4?0:mp-i,x=mp>=4?mix(X(3),X(4),eo(P(t,T4,.3))):f>.82?mix(X(i),X(i+1),(f-.82)/.18):X(i),d=f>.82?1-(f-.82)/.18:f/.82*1;s+='<g transform="translate(540 0)">'+aug(x,mp>=4?0:(f>.82?d:d),t,on||k<2&&Math.sin(t*6)>.4)+(on&&f<.82?dirt(X(i),t*1.3,18,1):'')+'</g>';
+if(k==5){s+='<text x="'+(540+X(4)-30)+'" y="'+(GY-240+Math.sin(t*6)*8)+'" font-size="120" text-anchor="middle" fill="#fff" font-family="N" font-weight="900">?!</text>'}}
+if(k==2&&u<.55){const e=1-P(u,.25,.3);s+='<rect width="1080" height="1920" fill="#fff" opacity="'+.7*Math.max(0,1-u/.18)+'"/>'}
+s+='<rect x="534" width="12" height="1920" fill="#fff"/>';if(t<PH+.5){const b=(x,n,l,c)=>'<g transform="translate('+x+' 1478) scale('+(1+.05*Math.max(0,Math.sin(t*5+x)))+')"><rect x="-185" y="-82" width="370" height="164" rx="26" fill="'+c+'" stroke="#111" stroke-width="8"/><text x="-120" y="38" font-size="120" text-anchor="middle" fill="#111" font-family="N" font-weight="900">'+n+'</text><text x="50" y="18" font-size="58" text-anchor="middle" fill="#111" font-family="N" font-weight="900">'+l+'</text></g>';s+=b(255,1,'გია','#6FD3FF')+b(665,2,'ბურღი','#FFC400')}
+const TF=W0+DS*5;if(t>TF){const w=t-TF;s+='<rect width="540" height="1920" fill="#fff" opacity="'+.6*(1-C(w/.3))+'"/>';for(let i=0;i<46;i++){const q=(R(i)+w*.5)%1;s+='<rect transform="translate('+(R(i+3)*530)+' '+(380+q*900)+') rotate('+(t*260+i*50)+')" width="20" height="28" fill="'+['#fff','#FFC400','#7CFF9B','#6FD3FF'][i%4]+'"/>'}}
+v.innerHTML=fx(s);BAR(t)}</script>
