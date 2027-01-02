@@ -32,3 +32,4 @@ tarot | jan-tarot.mp4 | fk4EmumEHsVbrLJt16q9 | 6beZyH688656KCQHyl5y
 search | jan-search.mp4 | C44unXDPFfkaddacsm9G | TL3z2XZyzCdr2XIRot4j
 plan | jan-plan.mp4 | 8Dby03IrppGs5OtsQVlo | PjPeMbO43bJFTYq8m9QM
 chat4 | jan-chat.mp4 | AZJDvsQYf6mk7XtuUs49 | gpZCzDdId81MMDXTPMyE
+duel2 | jan-duel2b.mp4 | P3Y8uWMifvrRhSlenCso | mm5Dz7BUCowq0K4walKQ
