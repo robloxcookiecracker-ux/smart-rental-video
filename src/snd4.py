@@ -61,6 +61,8 @@ def make(n):
     if n=='race':
         for i,t in enumerate((V[2]-.9,V[2]-.6,V[2]-.3,V[2])):s.n(t,76 if i<3 else 88,.18,.3,'sq',4)
     if n=='duel2':
+        for i in range(3):s.n(V[2]-2.1+i*.7,76,.18,.35,'sq',5)
+        s.n(V[2],88,.5,.35,'sq',3);s.noise(.7,.25,.2,.3)
         for i in range(5):s.n(V[5]+.3+i*.16,62+i*4,.16,.3,'sq',6);s.noise(V[5]+.3+i*.16,.15,.2,.2);s.kick(V[5]+.3+i*.16,.8)
         T=np.arange(int((V[4]-V[2]-.2)*sr))/sr;s.add(V[2]+.2,np.sign(np.sin(2*np.pi*46*T))*.5*np.minimum(1,T/.2),.07)
     if n=='wild':
