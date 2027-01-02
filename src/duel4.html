@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><script src=base.js></script><script src=icons.js></script><script src=v4.js></script><body><script src=kit.js></script><script src=duel.js></script>
+<script>
+const Y0=600,BH=62,BW=108,GY=1262,ord=[];for(let r=0;r<11;r++)for(let c=0;c<6;c++)ord.push([r,c]);const key=(r,c)=>Math.hypot((r-6.5)*1.0,(c-2.2)*1.5)+R(r*7+c)*1.3;ord.sort((a,b)=>key(...a)-key(...b));
+const HT=V[2]+.25;
+DUEL({ep:4,plate:1,name:'სანგრევი ჩაქუჩი',t2x:560,short:'ჩაქუჩი',bar:'სანგრევი ჩაქუჩი',bg:'#171b2e',HT:['გია თუ ჩაქუჩი?','კედელს ვინ დაანგრევს?','გიამ დაარტყა!','ნახევარი აღარ არის!','გია, სად მიდიხარ?','კარი ღია ყოფილა!'],FS:[112,88,108,94,98,104],A:[300,1180,1.5],B:[850,1180,1.6],shake:(t,k,u)=>k==2||k==3?5:0,
+draw(t,k,u){const pr=C((t-HT)/(V[5]+.6-HT))*.78,N=Math.floor(pr*66),gone=new Set(ord.slice(0,N).map(x=>x[0]*6+x[1]));
+let s='<rect width="1080" height="1920" fill="#171b2e"/>';for(let i=0;i<40;i++)s+='<circle cx="'+R(i)*1080+'" cy="'+R(i+9)*560+'" r="'+(2+R(i+4)*3)+'" fill="#fff" opacity="'+(.4+.6*Math.abs(Math.sin(t*2+i)))+'"/>';
+s+='<rect y="'+GY+'" width="1080" height="700" fill="#2f3550"/><rect y="'+GY+'" width="1080" height="12" fill="#525b85"/>';
+// უკან: თბილი სინათლე
+s+='<rect y="'+Y0+'" width="1080" height="'+(GY-Y0)+'" fill="#FFD36B"/>'+(function(){let z='';for(let i=0;i<8;i++)z+='<path d="M810 940l'+Math.cos(i*.785+t*.3)*700+' '+Math.sin(i*.785+t*.3)*700+'l60 60z" fill="#FFE9AE"/>';return '<clipPath id="w"><rect y="'+Y0+'" width="1080" height="'+(GY-Y0)+'"/></clipPath><g clip-path="url(#w)">'+z+'</g>'})();
+const br=(x,y,c)=>'<rect x="'+x+'" y="'+y+'" width="'+(BW-6)+'" height="'+(BH-6)+'" rx="5" fill="'+c+'"/>',col=['#B4472F','#C2553A','#A33D28'];
+// მარცხენა კედელი (კარი x 40-210)
+s+='<rect y="'+Y0+'" width="536" height="'+(GY-Y0)+'" fill="#6e3022"/>';for(let r=0;r<11;r++)for(let c=-1;c<6;c++){const x=c*BW+(r%2?54:0)-10,y=Y0+4+r*BH*.97;if(x<536)s+='<g>'+'<rect x="'+Math.max(0,x)+'" y="'+y+'" width="'+(Math.min(534,x+BW-6)-Math.max(0,x))+'" height="'+(BH-8)+'" rx="5" fill="'+col[(r*3+c+9)%3]+'"/></g>'}
+const op=k==5?eo(P(u,.05,.35)):0,dx=26,dw=190,dt=880;s+='<rect x="'+(dx-12)+'" y="'+(dt-14)+'" width="'+(dw+24)+'" height="'+(GY-dt+14)+'" fill="#3b2413"/><rect x="'+dx+'" y="'+dt+'" width="'+dw+'" height="'+(GY-dt)+'" fill="#FFE9AE"/>';
+if(k==5)s+=G(dx+dw/2+10,GY-2,{z:.98,sh:1,m:'big',a1:20,a2:-150-Math.sin(t*12)*22});
+s+='<g transform="translate('+dx+' 0) scale('+(1-op*.86)+' 1)"><rect y="'+dt+'" width="'+dw+'" height="'+(GY-dt)+'" fill="#8a5a2c"/><rect x="24" y="'+(dt+30)+'" width="'+(dw-48)+'" height="130" fill="#6f4520"/><rect x="24" y="'+(dt+190)+'" width="'+(dw-48)+'" height="150" fill="#6f4520"/><circle cx="'+(dw-22)+'" cy="'+(dt+190)+'" r="11" fill="#FFC400"/></g>';
+if(k>=2)s+='<path d="M400 900l24 40l-30 34l40 50M424 940l44 -14M394 974l-40 12" stroke="#2a120c" stroke-width="8" fill="none"/>';
+// მარჯვენა კედელი
+for(let r=0;r<11;r++)for(let c=0;c<6;c++){if(gone.has(r*6+c))continue;const x=548+c*BW*.84,y=Y0+4+r*BH*.97;s+='<rect x="'+(x-4)+'" y="'+(y-4)+'" width="'+BW*.84+'" height="'+BH+'" fill="#6e3022"/><rect x="'+x+'" y="'+y+'" width="'+(BW*.84-7)+'" height="'+(BH-8)+'" rx="5" fill="'+col[(r*3+c)%3]+'"/>'}
+ord.slice(0,N).forEach((o,i)=>{const t0=HT+(i/66/.78)*(V[5]+.6-HT),w=t-t0;if(w<.9){const x=548+o[1]*BW*.84,y=Y0+o[0]*BH*.97;s+='<rect transform="translate('+(x+40+(R(i)-.5)*260*w)+' '+Math.min(GY-20,y+900*w*w-160*w)+') rotate('+w*500*(R(i)-.5)+')" x="-40" y="-25" width="80" height="50" rx="5" fill="'+col[i%3]+'"/>'}});
+if(N>6)for(let i=0;i<Math.min(26,N);i++)s+='<rect transform="translate('+(570+R(i+5)*480)+' '+(GY-10-R(i+2)*34)+') rotate('+R(i)*90+')" x="-34" y="-20" width="68" height="40" rx="5" fill="'+col[i%3]+'"/>';
+s+='<rect x="534" y="'+Y0+'" width="12" height="'+(GY-Y0)+'" fill="#fff"/>';
+// ჩაქუჩი
+const on=(k>=2&&t>HT)||k==0;s+='<g transform="translate(850 '+(GY-120)+') rotate(-24)">'+IM('breaker',on?shake(t,12):0,0+(on?shake(t,26,3):0),4.0,t,'#15171a',92)+'</g>'+(on&&k?DUST(770,1060,t,22,'#e0a58f',200,200):'');
+// გია კუვალდით
+const sl='<g><rect x="33" y="200" width="14" height="190" fill="#c79a64" transform="rotate(180 40 232)"/><rect x="0" y="30" width="80" height="52" rx="8" fill="#8C939A" stroke="#111" stroke-width="5"/></g>';
+if(k<4){const q=(t*1.5)%1,sw=k==2?(q<.55?mix(-60,-150,eo(q/.55)):mix(-150,-20,(q-.55)/.45)):k==3?-30+Math.sin(t*3)*5:-60+Math.sin(t*5)*12;
+s+=G(360,GY+30,{z:1.02,m:k==3?'sad':k==2?'o':'ok',a1:20,a2:sw,front:1,h2:sl.replace('rotate(180 40 232)','rotate(180 160 232)').replace('x="33"','x="153"').replace('x="0"','x="120"').replace('y="30"','y="250"').replace('y="200"','y="110"')});if(k==2&&q>.9)s+='<path d="M440 960l60 -40M450 1000l80 0M440 1040l56 40" stroke="#fff" stroke-width="12" stroke-linecap="round"/>';if(k==3)s+=SWT(360,GY-340,t)}
+if(k==4){const x=mix(360,-160,C((u-.05)/.75)*1);s+=G(x,GY+30-Math.abs(Math.sin(t*12))*16,{z:1.02,flip:1,m:'ok',lean:6,a1:Math.sin(t*12)*35,a2:-Math.sin(t*12)*35});s+='<g transform="rotate(70 400 1230)"><rect x="392" y="1080" width="14" height="170" fill="#c79a64"/><rect x="360" y="1230" width="80" height="52" rx="8" fill="#8C939A" stroke="#111" stroke-width="5"/></g>';if(u>.6)s+=TX(330,900,220*back(P(u,.6,.25)),'?')}
+if(k==5){s+=CONF(0,530,u);if(u>.35)s+=TX(380,820,130*back(P(u,.35,.3)),'1 ✓','#7CFF9B','stroke="#111" stroke-width="14" paint-order="stroke"')}
+return s}})</script>

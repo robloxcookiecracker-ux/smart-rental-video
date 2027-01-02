@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><script src=base.js></script><script src=icons.js></script><script src=v4.js></script><body><script src=kit.js></script><script src=duel.js></script>
+<script>
+const GY=1205,T0=V[2]+.2;
+DUEL({ep:9,name:'გენერატორი',bar:'გენერატორი',bg:'#070A17',HT:['გია თუ გენერატორი?','შუქი წავიდა! ვინ აანთებს?','გია პედალზეა!','მთელი სახლი აინთო!','გიასთანაც აინთო?!','კაბელი ნახე!'],FS:[94,80,104,94,94,116],A:[230,1170,1.6],B:[850,1170,1.6],shake:(t,k,u)=>0,
+
+draw(t,k,u){const full=k>=3?1:0,nL=k<2?0:k==2?0:Math.floor(C(u/1.1+(k>3?1:0))*24),gl=k==2?.12+.1*Math.abs(Math.sin(t*9)):k==3?.1+.05*Math.sin(t*14):k>=4?P(t,V[4]+.35,.15):0;
+let s='<defs><radialGradient id="gl"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#FFD84D" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1920" fill="#070A17"/>';for(let i=0;i<50;i++)s+='<circle cx="'+R(i)*1080+'" cy="'+R(i+9)*900+'" r="'+(1.5+R(i+4)*3)+'" fill="#fff" opacity="'+(.3+.6*Math.abs(Math.sin(t*2+i)))+'"/>';
+s+='<rect y="'+GY+'" width="1080" height="800" fill="#121831"/><rect y="'+GY+'" width="1080" height="10" fill="#2a3564"/>';
+// გიას სახლი
+const day=k>=4?gl:0;s+='<path d="M20 760L270 620L520 760z" fill="'+(day?'#9c4a2f':'#1d2444')+'"/><rect x="50" y="760" width="440" height="'+(GY-760)+'" fill="'+(gl>.5?'#FFE08A':'#151b36')+'" stroke="#2a3564" stroke-width="8"/>';
+s+='<circle cx="270" cy="850" r="'+(70+gl*230)+'" fill="url(#gl)" opacity="'+gl*.5+'"/><path d="M270 760v46" stroke="#8C939A" stroke-width="6"/><path d="M254 806h32v18h-32z" fill="#8C939A"/><circle cx="270" cy="852" r="34" fill="'+(gl>.5?'#fff3b0':gl>.05?'#a8862e':'#39405f')+'" stroke="#FFD84D" stroke-width="'+(gl>.05?6:0)+'"/>';
+// მაღალი სახლი
+s+='<rect x="590" y="620" width="250" height="'+(GY-620)+'" fill="#1a2142" stroke="#2a3564" stroke-width="8"/>';for(let i=0;i<24;i++){const r=i/4|0,c=i%4,on=(23-i)<nL;s+='<rect x="'+(612+c*55)+'" y="'+(646+r*96)+'" width="40" height="62" fill="'+(on?['#FFD84D','#FFE9A0','#FFB84D'][i%3]:'#0b1026')+'"/>';if(on&&i%5==2)s+='<circle cx="'+(632+c*55)+'" cy="'+(684+r*96-Math.abs(Math.sin(t*8+i))*6)+'" r="10" fill="#111"/><path d="M'+(618+c*55)+' '+(708+r*96)+'q14 -24 28 0z" fill="#111"/>'}
+if(nL>20)s+='<circle cx="715" cy="900" r="420" fill="url(#gl)" opacity="'+(.3+.05*Math.sin(t*6))+'"/>';
+// კაბელი გენერატორამდე: ჩუმად ჩანს თავიდანვე
+const hi=k==5?1:0;const CB=s2=>s+=s2;const cable=()=>{s+='<path id="cb" d="M150 '+(GY-8)+'C240 '+(GY+50)+' 420 '+(GY+44)+' 560 '+(GY+30)+'S820 '+(GY+44)+' 880 '+(GY-20)+'" stroke="'+(hi?'#FF3B30':k>=4?'#5a2a3a':'#232b52')+'" stroke-width="'+(hi?16:9)+'" fill="none" stroke-linecap="round"/>';
+if(hi)for(let i=0;i<7;i++){const q=1-((t*.7+i/7)%1),B=(a,b,c,d,p)=>a*(1-p)**3+3*b*p*(1-p)**2+3*c*p*p*(1-p)+d*p**3;const p=q<.5?q*2:(q-.5)*2,x=q<.5?B(150,240,420,560,p):B(560,700,820,880,p),y=q<.5?B(GY-8,GY+50,GY+44,GY+30,p):B(GY+30,GY+16,GY+44,GY-20,p);s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="#FFF3B0"/>'}};if(!hi)cable();
+// გია ველოსიპედზე
+const sp=k==2?t*13:k==3?t*6:k==4?t*2.5:k==5?0:t*2.5,wx=345,wy=GY-76,cx=250,cy=GY-88;
+const ft=a=>[cx+Math.cos(a)*38,cy+Math.sin(a)*38],leg=(a,c)=>{const[f,g]=ft(a);return '<path d="M205 '+(GY-190)+'Q'+(f+52)+' '+((GY-190+g)/2-26)+' '+f+' '+(g-8)+'" stroke="'+c+'" stroke-width="30" fill="none" stroke-linecap="round"/><rect x="'+(f-20)+'" y="'+(g-12)+'" width="52" height="22" rx="8" fill="#5A3A22"/>'};
+s+=leg(sp+3.14,'#1b2540');s+='<g transform="translate('+wx+' '+wy+') rotate('+sp*50+')"><circle r="68" fill="none" stroke="#dfe5ea" stroke-width="13"/>'+[0,45,90,135].map(a=>'<path d="M-62 0h124" stroke="#8C939A" stroke-width="5" transform="rotate('+a+')"/>').join('')+'</g><path d="M200 '+(GY-175)+'L'+cx+' '+cy+'L'+wx+' '+wy+'L336 '+(GY-225)+'h40M170 '+(GY-178)+'h66M'+cx+' '+cy+'L220 '+(GY-6)+'M170 '+(GY-6)+'h230" stroke="#D8342B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+s+='<g>'+G(200,GY-72,{z:1.0,noleg:1,m:k==2?'o':k==3?'sad':k==4?'big':k==5?'flat':'ok',sh:k==4,lean:k==2?12+Math.sin(t*13)*4:k==5?-4:8,a1:k==5?-20:-62,a2:k==5?20:-60,front:1})+'</g>'+leg(sp,'#26324F');if(k==2||k==3)s+=SWT(215,GY-420,t);
+if(k==5)s+=TX(330,GY-330,60*back(P(u,.9,.25)),'უჰ...','#111');
+// გენერატორი
+const on=(k>=2)||k==0;s+=IM('gen',930+(on?shake(t,5):0),GY+4+(on?shake(t,4,5):0),2.35,t,'#e8ecf5',87);if(on)for(let i=0;i<4;i++){const q=(t*.9+i/4)%1;s+='<circle cx="'+(1040+q*30)+'" cy="'+(GY-170-q*120)+'" r="'+(9+q*24)+'" fill="#8C939A" opacity="'+.5*(1-q)+'"/>'}
+if(hi){s+='<rect width="1080" height="1920" fill="#070A17" opacity="'+.45*P(u,.1,.3)*(1-P(t,D-1.35,.3))+'"/>';cable();const e=back(P(u,.3,.3));s+='<g transform="translate(560 '+(GY-70+Math.sin(t*9)*12)+') scale('+e+')"><path d="M0 58l58 -66h-34v-92h-48v92h-34z" fill="#FF3B30" stroke="#fff" stroke-width="8"/></g>'}
+if(k>=3&&k<5)s+='<path d="M960 '+(GY-330)+'l-46 78h34l-14 66l58 -88h-36l22 -56z" fill="#FFC400" transform="translate(0 '+Math.sin(t*8)*8+')"/>';
+return s}})</script>

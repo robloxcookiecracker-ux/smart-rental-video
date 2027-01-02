@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><script src=base.js></script><script src=icons.js></script><script src=v4.js></script><body><script src=kit.js></script><script src=duel.js></script>
+<script>
+const SY=1040,TH=84,T0=V[2]+.15,CX=300,MX=930;
+const conc=(x,w,y=SY)=>{let s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+TH+'" fill="#B8BDC4" stroke="#111" stroke-width="6"/><path d="M'+(x+6)+' '+(y+26)+'h'+(w-12)+'M'+(x+6)+' '+(y+60)+'h'+(w-12)+'" stroke="#8a3f22" stroke-width="7" stroke-dasharray="14 5"/>';for(let i=0;i<w/18;i++)s+='<circle cx="'+(x+12+R(i+x)*(w-24))+'" cy="'+(y+10+R(i+5)*64)+'" r="'+(3+R(i)*5)+'" fill="#8d939b"/>';return s};
+DUEL({ep:6,plate:1,name:'ბეტონის საჭრელი',t2x:590,short:'საჭრელი',bar:'ბეტონის საჭრელი',bg:'#7CC8F2',fg:'#0d2137',qs:'background:#0d2137;color:#fff',HT:['გია თუ საჭრელი?','ბეტონს ვინ გაჭრის?','გია ხერხავს!','საჭრელი უკვე შუაშია','მოიცა, სად ზის?','გაჭრა! თავისი მხარე!'],FS:[108,96,112,88,104,92],A:[190,1140,1.55],B:[800,1140,1.7],shake:(t,k,u)=>k==5&&u>.05&&u<.4?14:0,
+draw(t,k,u){let s='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB0E8"/><stop offset="1" stop-color="#DDF3FF"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#g)"/>';
+for(let i=0;i<5;i++){const x=((i*290+t*40*(1+R(i)))%1500)-220,y=640+R(i+3)*600;s+='<g opacity=".85" fill="#fff"><ellipse cx="'+x+'" cy="'+y+'" rx="110" ry="34"/><ellipse cx="'+(x+30)+'" cy="'+(y-28)+'" rx="60" ry="38"/></g>'}
+for(let i=0;i<14;i++)s+='<rect x="'+(i*82-10)+'" y="'+(1390-R(i)*130)+'" width="74" height="700" fill="'+['#8fb7cf','#7ba6c1'][i%2]+'" opacity=".8"/>';
+const gp=C((t-T0)/(V[5]-T0))*1,mp=C((t-T0)/(V[3]+.5-T0))*.5+C((t-V[3]-.5)/(V[5]+.9-V[3]-.5))*.5,fall=k==5?Math.max(0,u-.08):0,fy=900*fall*fall;
+// შენობა შუაში
+s+='<rect x="462" y="600" width="156" height="1400" fill="#9aa1aa" stroke="#111" stroke-width="6"/>';for(let r=0;r<8;r++)s+='<rect x="496" y="'+(640+r*150)+'" width="88" height="86" fill="#2c4258"/><path d="M496 '+(683+r*150)+'h88M540 '+(640+r*150)+'v86" stroke="#9aa1aa" stroke-width="6"/>';
+// მარცხენა ფილა
+s+=conc(CX+6,462-CX-3)+'';
+const bn=fall>0?'<g transform="translate(0 '+fy+') rotate('+-fall*50+' 160 '+SY+')">':'<g transform="rotate('+(k==4?-Math.sin(t*9)*.8-P(u,.8,1)*2:0)+' '+CX+' '+SY+')">';
+const saw=k<2?Math.sin(t*4)*6:Math.sin(t*(k==2?17:13))*34;
+s+=bn+conc(20,CX-20)+G(150,SY+96,{z:1.08,noleg:1,m:fall>0?'o':k==4?'ok':k==3?'flat':'big',a1:fall>0?150:15,a2:fall>0?-150:-62+saw*.18,lean:fall>0?0:4,sq:0})+'<path d="M128 '+(SY-6)+'h74q14 0 14 14v84" stroke="#26324F" stroke-width="34" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="196" y="'+(SY+84)+'" width="52" height="24" rx="8" fill="#5A3A22"/></g>';
+if(gp<1||k<5)s+='<rect x="'+(CX-5)+'" y="'+(SY-3)+'" width="11" height="'+(TH*gp+3)+'" fill="#111"/>';
+if(fall==0)s+='<g transform="translate('+(CX+saw)+' '+(SY+TH*gp-4)+') rotate(-6)"><path d="M-62 -18L120 -44V8L-62 8z" fill="#dfe5ea" stroke="#111" stroke-width="5"/><path d="M-60 8l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9" fill="#dfe5ea" stroke="#111" stroke-width="4"/><rect x="-104" y="-36" width="50" height="50" rx="12" fill="#D8342B" stroke="#111" stroke-width="5"/></g>'+(k>=2?DUST(CX,SY+TH*gp+10,t,10,'#e8ebee',80,60):'');
+// მარჯვენა ფილა
+s+=conc(615,MX-615);const done=mp>=1;const w=k==5?Math.max(0,u-.95):0;s+='<g transform="translate(0 '+(done?-90*eo(P(w,0,.7)):0)+')">'+conc(MX+6,130)+'<path d="M1000 '+SY+'V650" stroke="#111" stroke-width="7"/><path d="M1000 '+(SY-60)+'l-46 60M1000 '+(SY-60)+'l46 60" stroke="#111" stroke-width="6"/><circle cx="1000" cy="'+(SY-64)+'" r="14" fill="#FFC400" stroke="#111" stroke-width="5"/></g>';
+s+='<rect x="880" y="618" width="260" height="34" fill="#FFC400" stroke="#111" stroke-width="6"/><rect x="972" y="640" width="56" height="26" fill="#111"/>';s+='<rect x="'+(MX-3)+'" y="'+(SY-3)+'" width="12" height="'+(TH*mp+3)+'" fill="#111"/>';
+const on=k==0||(k>=2&&mp<1);s+='<g transform="translate('+(on?shake(t,7):0)+' '+(TH*mp*.35)+')"><g transform="translate(1660 0) scale(-1 1)">'+IM('saw',800-8,SY+30,2.55,t,'#15171a',88)+'</g></g>';
+if(on&&k)s+=DUST(MX,SY,t,22,'#fff',150,170);
+if(k==3)s+=TX(775,790,100,'50%','#0d2137');
+if(k==4){const b=back(P(u,.55,.3));s+='<g transform="translate(180 '+(1215+Math.sin(t*9)*12)+') scale('+b+')"><path d="M0 -50l58 66h-34v62h-48v-62h-34z" fill="#D8342B" stroke="#fff" stroke-width="8"/></g>'}
+if(k==5&&u>.9){const q=u-.9,y=1330-Math.abs(Math.sin(q*3.6))*360;s+=G(200,y+60,{z:.95,m:q>.4?'big':'o',a1:150,a2:-150,lean:Math.sin(q*6)*14})}
+if(k==5&&u>1.1)s+=CONF(620,450,u-1);
+return s}})</script>

@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><script src=base.js></script><script src=icons.js></script><script src=v4.js></script><body><script src=kit.js></script><script src=duel.js></script>
+<script>
+const Y0=610,GY=1260,T0=V[2]+.1;
+DUEL({ep:8,plate:1,name:'გამათბობელი',t2x:570,short:'გამათბობელი',bar:'გამათბობელი',bg:'#0B1E3F',HT:['გია თუ გამათბობელი?','ოთახს ვინ გაათბობს?','გია ბუქნებს აკეთებს!','გამათბობელთან თბილა','გია რატომ გაჩერდა?','გია გაიყინა!'],FS:[90,94,112,108,90,116],A:[265,1260,1.22],B:[810,1260,1.22],shake:(t,k,u)=>k==5&&u<.3?14:0,
+draw(t,k,u){const w=C((t-T0)/(V[3]+1-T0)),gt=2+Math.round(C((t-T0)/1.6)*1)-(k>=4?Math.round(P(t,V[4],V[5]-V[4])*6):0),mt=2+Math.round(w*20);
+let s='<rect width="1080" height="1920" fill="#0B1E3F"/>';
+// სახურავი და თოვლი
+s+='<path d="M0 620L540 470L1080 620z" fill="#15294f"/>';
+const mixc=(a,b,f)=>'rgb('+a.map((x,i)=>Math.round(mix(x,b[i],f)))+')';
+s+='<rect x="30" y="'+Y0+'" width="490" height="'+(GY-Y0)+'" fill="'+mixc([126,170,214],[96,150,210],k>=4?1:0)+'"/><rect x="560" y="'+Y0+'" width="490" height="'+(GY-Y0)+'" fill="'+mixc([126,170,214],[255,186,92],w)+'"/>';
+// ფანჯრები
+[150,690].forEach((x,z)=>{s+='<rect x="'+(z?890:60)+'" y="720" width="130" height="160" fill="#0B1E3F" stroke="#fff" stroke-width="12"/>';for(let i=0;i<7;i++){const q=(t*.5+R(i+z*9))%1;s+='<circle cx="'+((z?896:66)+R(i+3)*118)+'" cy="'+(726+q*148)+'" r="6" fill="#fff"/>'}s+='<path d="M'+(z?955:125)+' 720v160M'+(z?890:60)+' 800h130" stroke="#fff" stroke-width="8"/>'});
+s+='<rect x="30" y="'+(GY-16)+'" width="490" height="16" fill="#5d7896"/><rect x="560" y="'+(GY-16)+'" width="490" height="16" fill="#a8642c"/><path d="M0 '+Y0+'H1080M30 '+Y0+'V'+GY+'M540 '+Y0+'V'+GY+'M1050 '+Y0+'V'+GY+'" stroke="#fff" stroke-width="22"/><rect y="'+GY+'" width="1080" height="700" fill="#E9F4FF"/><path d="M0 '+GY+'q140 -24 270 0t270 0t270 0t270 0v40H0z" fill="#fff"/>';
+// თერმომეტრი
+const th=(x,v)=>{const h=C((v+6)/30)*190;return '<rect x="'+(x-20)+'" y="700" width="40" height="230" rx="20" fill="#fff" stroke="#111" stroke-width="6"/><circle cx="'+x+'" cy="940" r="34" fill="'+(v>10?'#E2571E':'#2C7BE5')+'" stroke="#111" stroke-width="6"/><rect x="'+(x-9)+'" y="'+(930-h)+'" width="18" height="'+h+'" fill="'+(v>10?'#E2571E':'#2C7BE5')+'"/>'};
+if(k)s+=th(466,gt)+th(610,mt)+'<g>'+TX(330,770,120,gt+'°','#0B1E3F')+TX(770,770,120,mt+'°',mt>10?'#8a2b00':'#0B1E3F')+'</g>';
+// ყინულის წვეთები
+const ic=k>=4?P(t,V[4],V[5]-V[4]+.2):0;if(ic>0)for(let i=0;i<10;i++)s+='<path d="M'+(44+i*48)+' '+(Y0+10)+'h34l-17 '+(40+R(i)*90)*ic+'z" fill="#DDF4FF" stroke="#9FDCFF" stroke-width="3"/>';
+// გია
+const sq=k==2?Math.abs(Math.sin(t*6)):k==3?Math.abs(Math.sin(t*3.4)):k<2?Math.abs(Math.sin(t*5))*.15:.35;const gc=k<4?'':'';
+s+=G(265,GY-12,{z:1.12,m:k==2?'big':k==3?'sad':k>=4?'flat':'ok',sq,a1:k>=2?-80:10+Math.sin(t*20)*3,a2:k>=2?80:-10-Math.sin(t*20)*3});
+if(k<4)for(let i=0;i<3;i++){const q=(t*.8+i/3)%1;s+='<circle cx="'+(330+q*90)+'" cy="'+(GY-270+sq*70-q*50)+'" r="'+(10+q*26)+'" fill="#fff" opacity="'+.7*(1-q)+'"/>'}
+if(k>=4){const f=k==4?.25+.2*ic:.62;s+='<path d="M75 '+(GY-8)+'V'+(GY-330)+'l46 -44H425l34 40V'+(GY-8)+'z" fill="#9FDCFF" fill-opacity="'+f*(k==4?P(u,.3,.9):1)+'" stroke="#E8F8FF" stroke-width="10" stroke-opacity="'+(k==4?P(u,.5,.8):1)+'"/>';if(k==5){s+='<path d="M105 '+(GY-290)+'v120M140 '+(GY-320)+'v70M420 '+(GY-80)+'v-110" stroke="#fff" stroke-width="14" stroke-linecap="round"/>';if(u<.35)s+='<rect x="30" y="'+Y0+'" width="490" height="650" fill="#fff" opacity="'+(1-u/.35)+'"/>'}}
+// პინგვინი
+if(k==5&&u>.55){const x=mix(-90,92,eo(P(u,.55,.8))),wb=Math.sin(t*10)*(u<1.35?8:3);s+='<g transform="translate('+x+' '+(GY-10)+') rotate('+wb+')"><ellipse cy="-74" rx="52" ry="76" fill="#15171a"/><ellipse cy="-62" rx="34" ry="58" fill="#fff"/><circle cx="-14" cy="-120" r="7" fill="#fff"/><circle cx="14" cy="-120" r="7" fill="#fff"/><circle cx="-14" cy="-120" r="4"/><circle cx="14" cy="-120" r="4"/><path d="M-12 -106h24l-12 16z" fill="#FF9F1C"/><ellipse cx="-22" cy="0" rx="20" ry="9" fill="#FF9F1C"/><ellipse cx="22" cy="0" rx="20" ry="9" fill="#FF9F1C"/></g>'}
+// გამათბობელი, კატა
+if(w>0||k==0){const g=k==0?.6:w;s+='<g opacity="'+g*.55+'">';for(let i=0;i<4;i++){const q=(t*.7+i/4)%1;s+='<path d="M'+(740-q*70)+' '+(960+q*230)+'Q810 '+(1000+q*240)+' '+(880+q*70)+' '+(960+q*230)+'" stroke="#FF5A1F" stroke-width="'+(16-q*8)+'" fill="none" opacity="'+(1-q)+'"/>'}s+='</g>'}
+s+=IM('heater',810,GY-14,3.5,t,'#15171a',87).replace('fill="#FFC400"','fill="'+(w>.1||k==0?'#FF5A1F':'#6b7280')+'"');
+if(w>.4){const e=back(P(w,.4,.4));s+='<g transform="translate(945 '+(GY-18)+') scale('+e+' '+e*(1+Math.sin(t*3)*.03)+')"><ellipse cy="-36" rx="84" ry="40" fill="#F0912E" stroke="#111" stroke-width="5"/><circle cx="-62" cy="-54" r="36" fill="#F0912E" stroke="#111" stroke-width="5"/><path d="M-90 -76l4 -32l24 18zM-36 -78l-2 -30l-22 16z" fill="#F0912E" stroke="#111" stroke-width="5"/><path d="M-80 -54q7 8 14 0M-56 -54q7 8 14 0" stroke="#111" stroke-width="4" fill="none"/></g>';for(let i=0;i<2;i++){const q=(t*.5+i/2)%1;s+=TX(900+q*50,GY-130-q*90,34+q*34,'ზ','#8a2b00','opacity="'+(1-q)+'"')}}
+if(k==5)s+=CONF(570,470,u);return s}})</script>
