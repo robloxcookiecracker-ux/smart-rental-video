@@ -40,4 +40,4 @@ duel6 | jan-duel6.mp4 | cFNaLsKP4KBDSeUCEE2y | Mw3bukP1499DU9utTONZ
 duel7 | jan-duel7.mp4 | 8BqWHrfgZuFZnDbUL5Rs | bmDMpHMiQafQfZEirBUh
 duel8 | jan-duel8.mp4 | unj2bKPS7W6Mfo8NPAr9 | R5XAXgXsO3S1hK115w0z
 duel9 | jan-duel9.mp4 | t6h1LtwSoT4johDhQvjd | FIcVV8Yk7fJ54m0TxY1m
-- სერია "გია თუ მანქანა?": duel.js არის ძრავა (DUEL({...}) და გმირი G), duel3-9.html თითო სერია. 2-9 დავითის თანხმობას ელოდება: სანამ "კი" არ თქვა, არ დადო.
+- სერია "გია თუ მანქანა?": duel.js არის ძრავა (DUEL({...}) და გმირი G), duel3-9.html თითო სერია. 2-9 დავითმა 2027-01-02-ს დაამტკიცა; დაგეგმილია 3-7 იანვარს: TikTok 13:19 და 16:19, Instagram 14:19 და 17:19 (3 და 7 იანვარს მხოლოდ მეორე დრო). ეს დრო დაკავებულია, ახალ პარტიაში სხვა დრო შეავსე და ეს იდეები არ გაიმეორო.
