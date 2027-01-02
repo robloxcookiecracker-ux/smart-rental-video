@@ -33,3 +33,11 @@ search | jan-search.mp4 | C44unXDPFfkaddacsm9G | TL3z2XZyzCdr2XIRot4j
 plan | jan-plan.mp4 | 8Dby03IrppGs5OtsQVlo | PjPeMbO43bJFTYq8m9QM
 chat4 | jan-chat.mp4 | AZJDvsQYf6mk7XtuUs49 | gpZCzDdId81MMDXTPMyE
 duel2 | jan-duel2b.mp4 | P3Y8uWMifvrRhSlenCso | mm5Dz7BUCowq0K4walKQ
+duel3 | jan-duel3.mp4 | W55iqm9gJd987ZPXl25s | 5PPw2iWMOqXJxbCuMAXP
+duel4 | jan-duel4.mp4 | 5KvGO1KiAYk1Mj6HW1MH | SX7NQbycMh3XnBn0Wwr8
+duel5 | jan-duel5.mp4 | 58uV5sjxMpX6SRgLRld1 | Wqb60PjkpTEcQDY0UMOk
+duel6 | jan-duel6.mp4 | cFNaLsKP4KBDSeUCEE2y | Mw3bukP1499DU9utTONZ
+duel7 | jan-duel7.mp4 | 8BqWHrfgZuFZnDbUL5Rs | bmDMpHMiQafQfZEirBUh
+duel8 | jan-duel8.mp4 | unj2bKPS7W6Mfo8NPAr9 | R5XAXgXsO3S1hK115w0z
+duel9 | jan-duel9.mp4 | t6h1LtwSoT4johDhQvjd | FIcVV8Yk7fJ54m0TxY1m
+- სერია "გია თუ მანქანა?": duel.js არის ძრავა (DUEL({...}) და გმირი G), duel3-9.html თითო სერია. 2-9 დავითის თანხმობას ელოდება: სანამ "კი" არ თქვა, არ დადო.
